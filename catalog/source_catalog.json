@@ -1059,23 +1059,23 @@
   }
 ]
   "catalog_metadata": {
-    "total_sources": 0,
-    "verified_sources": 0,
-    "operational_sources": 0,
-    "inactive_sources": 0,
-    "deprecated_sources": 0,
-    "blocked_sources": 0,
-    "unknown_status_sources": 0,
-    "total_datasets": 0,
-    "total_access_methods": 0,
-    "total_evidence_records": 0,
-    "sources_with_unknown_permissions": 0,
-    "sources_with_restricted_permissions": 0,
-    "sources_with_prohibited_permissions": 0,
-    "last_discovery_run": null,
-    "last_validation_run": null,
-    "last_status_check": null,
-    "last_catalog_update": null,
-    "notes": "Counters should eventually be generated automatically from source records, dataset records, access records and evidence records. Do not manually infer or fabricate counts."
-  }
+  "total_sources": 2,
+  "verified_sources": 0,
+  "operational_sources": 0,
+  "inactive_sources": 0,
+  "deprecated_sources": 0,
+  "blocked_sources": 0,
+  "unknown_status_sources": 0,
+  "total_datasets": 6,
+  "total_access_methods": 7,
+  "total_evidence_records": 6,
+  "sources_with_unknown_permissions": 1,
+  "sources_with_restricted_permissions": 1,
+  "sources_with_prohibited_permissions": 1,
+  "last_discovery_run": null,
+  "last_validation_run": null,
+  "last_status_check": null,
+  "last_catalog_update": null,
+  "notes": "Counters should eventually be generated automatically from source records, dataset records, access records and evidence records. Do not manually infer or fabricate counts."
+}
 }
