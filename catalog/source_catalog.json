@@ -1078,4 +1078,904 @@
   "last_catalog_update": null,
   "notes": "Counters should eventually be generated automatically from source records, dataset records, access records and evidence records. Do not manually infer or fabricate counts."
 }
+  {
+  "source_id": "ccex_api_unofficial_exchange_wrapper",
+  "name": "CCEX API - Unofficial Exchange Wrapper",
+  "provider": "CCEX API Community Project",
+  "description": "Community-maintained TypeScript and RxJS wrapper providing unified public REST and real-time WebSocket market-data interfaces for Binance, Bitbank, Bitfinex and Coinbase. This is an unofficial client implementation of exchange interfaces, not an independent exchange data provider or evidence of undocumented internal endpoints.",
+  "category": [
+    "exchange",
+    "market_data",
+    "trades",
+    "orderbook"
+  ],
+  "tags": [
+    "unofficial",
+    "community_project",
+    "typescript",
+    "rxjs",
+    "rest",
+    "websocket",
+    "multi_exchange",
+    "market_data",
+    "historical_project"
+  ],
+  "source_type": "community_project",
+  "parent_source_id": null,
+  "related_source_ids": [],
+  "urls": {
+    "github": "https://github.com/dang1412/ccex-api",
+    "documentation": "https://github.com/dang1412/ccex-api",
+    "other": [
+      {
+        "label": "Repository README",
+        "url": "https://github.com/dang1412/ccex-api"
+      }
+    ]
+  },
+  "discovery": {
+    "discovered_at": null,
+    "discovery_method": [
+      "web_search",
+      "github_repository_review"
+    ],
+    "discovered_from": [
+      "https://github.com/dang1412/ccex-api"
+    ],
+    "evidence": [
+      "ccex_evidence_001",
+      "ccex_evidence_002"
+    ],
+    "evidence_records": [
+      {
+        "evidence_id": "ccex_evidence_001",
+        "evidence_type": "repository",
+        "reference": "https://github.com/dang1412/ccex-api",
+        "title": "CCEX API GitHub Repository",
+        "description": "Repository identifies itself as a cryptocurrency exchange client API wrapper and lists Binance, Bitbank, Bitfinex and Coinbase integrations.",
+        "supports": [
+          "community_api_client",
+          "supported_exchange_list",
+          "repository_identity"
+        ],
+        "confidence": 95
+      },
+      {
+        "evidence_id": "ccex_evidence_002",
+        "evidence_type": "source_code",
+        "reference": "https://github.com/dang1412/ccex-api",
+        "title": "CCEX API Interface Documentation",
+        "description": "README describes public REST, real-time streams, ticker, trades, order book, historical candlesticks and real-time candle construction. No independent operational test has been performed.",
+        "supports": [
+          "rest_interface",
+          "websocket_interface",
+          "ticker_dataset",
+          "trade_dataset",
+          "orderbook_dataset",
+          "ohlcv_dataset"
+        ],
+        "confidence": 95
+      }
+    ],
+    "discovery_query": "GitHub unofficial cryptocurrency exchange REST WebSocket API wrapper TypeScript",
+    "discovery_notes": [
+      "The repository describes a community wrapper around exchange interfaces.",
+      "Supported exchanges listed in the README are Binance, Bitbank, Bitfinex and Coinbase.",
+      "The project roadmap contains historical entries from 2018 and 2019.",
+      "Current maintenance and operational status have not been independently verified.",
+      "Do not classify this wrapper as an undocumented exchange API.",
+      "Preserve the project even if it is inactive or deprecated."
+    ]
+  },
+  "access": [
+    {
+      "access_id": "ccex_public_rest",
+      "method": "rest_api",
+      "authentication": "none",
+      "base_url": null,
+      "endpoint": null,
+      "protocol": "HTTP",
+      "data_formats": [
+        "JSON"
+      ],
+      "availability_status": "unknown",
+      "notes": "Public REST operations are described in the repository. Actual exchange-specific base URLs and current endpoint behavior have not been independently tested."
+    },
+    {
+      "access_id": "ccex_public_websocket",
+      "method": "websocket",
+      "authentication": "none",
+      "base_url": null,
+      "endpoint": null,
+      "protocol": "WebSocket",
+      "data_formats": [
+        "JSON"
+      ],
+      "availability_status": "unknown",
+      "notes": "Real-time ticker, trades and order-book streams are described. Exchange-specific WebSocket behavior and current availability remain unverified."
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "ccex_ticker_data",
+      "name": "CCEX Exchange Ticker Data",
+      "description": "Ticker snapshots and real-time ticker streams across supported exchanges.",
+      "dataset_type": "ticker",
+      "data_types": [
+        "last_price",
+        "bid",
+        "ask",
+        "volume",
+        "ticker_statistics"
+      ],
+      "exchanges": [
+        "Binance",
+        "Bitbank",
+        "Bitfinex",
+        "Coinbase"
+      ],
+      "historical_coverage": null,
+      "update_frequency": "real_time_or_on_demand",
+      "formats": [
+        "JSON"
+      ],
+      "access_ids": [
+        "ccex_public_rest",
+        "ccex_public_websocket"
+      ],
+      "access_methods": [
+        "rest_api",
+        "websocket"
+      ],
+      "authentication": "none",
+      "availability_status": "unknown",
+      "evidence": [
+        "ccex_evidence_002"
+      ],
+      "notes": [
+        "Exact fields and exchange coverage require source-code inspection and testing."
+      ]
+    },
+    {
+      "dataset_id": "ccex_trade_data",
+      "name": "CCEX Exchange Trades",
+      "description": "Exchange trade retrieval and real-time trade streams.",
+      "dataset_type": "trades",
+      "data_types": [
+        "trade_price",
+        "trade_amount",
+        "trade_timestamp",
+        "trade_side"
+      ],
+      "exchanges": [
+        "Binance",
+        "Bitbank",
+        "Bitfinex",
+        "Coinbase"
+      ],
+      "historical_coverage": null,
+      "update_frequency": "real_time_or_on_demand",
+      "formats": [
+        "JSON"
+      ],
+      "access_ids": [
+        "ccex_public_rest",
+        "ccex_public_websocket"
+      ],
+      "access_methods": [
+        "rest_api",
+        "websocket"
+      ],
+      "authentication": "none",
+      "availability_status": "unknown",
+      "evidence": [
+        "ccex_evidence_002"
+      ],
+      "notes": [
+        "Historical trade depth and pagination are unknown."
+      ]
+    },
+    {
+      "dataset_id": "ccex_orderbook_data",
+      "name": "CCEX Exchange Order Books",
+      "description": "Exchange order-book snapshots and real-time order-book updates.",
+      "dataset_type": "orderbook",
+      "data_types": [
+        "bids",
+        "asks",
+        "price_levels",
+        "quantities",
+        "orderbook_timestamp"
+      ],
+      "exchanges": [
+        "Binance",
+        "Bitbank",
+        "Bitfinex",
+        "Coinbase"
+      ],
+      "historical_coverage": null,
+      "update_frequency": "real_time_or_on_demand",
+      "formats": [
+        "JSON"
+      ],
+      "access_ids": [
+        "ccex_public_rest",
+        "ccex_public_websocket"
+      ],
+      "access_methods": [
+        "rest_api",
+        "websocket"
+      ],
+      "authentication": "none",
+      "availability_status": "unknown",
+      "evidence": [
+        "ccex_evidence_002"
+      ],
+      "notes": [
+        "Depth limits, snapshot synchronization and sequence handling are not verified."
+      ]
+    },
+    {
+      "dataset_id": "ccex_ohlcv_data",
+      "name": "CCEX Exchange Candlestick Data",
+      "description": "Historical candlestick range retrieval and real-time candle construction from trade streams.",
+      "dataset_type": "ohlcv",
+      "data_types": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "candle_timestamp"
+      ],
+      "exchanges": [
+        "Binance",
+        "Bitbank",
+        "Bitfinex",
+        "Coinbase"
+      ],
+      "historical_coverage": null,
+      "update_frequency": "real_time_or_on_demand",
+      "formats": [
+        "JSON"
+      ],
+      "access_ids": [
+        "ccex_public_rest",
+        "ccex_public_websocket"
+      ],
+      "access_methods": [
+        "rest_api",
+        "websocket"
+      ],
+      "authentication": "none",
+      "availability_status": "unknown",
+      "evidence": [
+        "ccex_evidence_002"
+      ],
+      "notes": [
+        "The README describes candle construction from trade streams.",
+        "Historical depth, supported intervals and candle consistency are unknown."
+      ]
+    }
+  ],
+  "pricing": {
+    "model": "unknown",
+    "free_tier": null,
+    "details": "No independently verified commercial pricing information.",
+    "evidence": []
+  },
+  "legal": {
+    "terms_status": "unknown",
+    "access": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "Underlying exchange API permissions must be evaluated separately."
+    },
+    "collection": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "No independent permission assessment."
+    },
+    "storage": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "No independent permission assessment."
+    },
+    "processing": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "No independent permission assessment."
+    },
+    "commercial_use": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "No independent permission assessment."
+    },
+    "redistribution": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "No independent permission assessment."
+    },
+    "public_publication": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "No independent permission assessment."
+    },
+    "automated_access": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "Underlying exchange terms apply."
+    },
+    "scraping": {
+      "status": "not_applicable",
+      "conditions": [],
+      "notes": "This record concerns API client software, not a scraping interface."
+    },
+    "restrictions": [
+      "Underlying exchange terms and rate limits must be evaluated independently.",
+      "The wrapper does not grant additional rights to exchange data."
+    ],
+    "evidence": [],
+    "notes": "No legal permission is inferred from the existence of the open-source wrapper."
+  },
+  "status": {
+    "current": "discovered",
+    "verification_methods": [
+      "repository_review",
+      "readme_review"
+    ],
+    "verification_evidence": [
+      "ccex_evidence_001",
+      "ccex_evidence_002"
+    ],
+    "notes": [
+      "Repository and README reviewed.",
+      "No current operational tests performed.",
+      "Maintenance status remains unverified."
+    ]
+  },
+  "history": [],
+  "technical": {
+    "open_source": true,
+    "repository_url": "https://github.com/dang1412/ccex-api",
+    "programming_languages": [
+      "TypeScript",
+      "JavaScript"
+    ],
+    "dependencies": [
+      "RxJS",
+      "WebSocket"
+    ],
+    "notes": [
+      "The repository describes a modular exchange adapter architecture."
+    ]
+  },
+  "notes": [
+    "This is a community wrapper, not an independent market-data provider.",
+    "Do not infer undocumented exchange endpoints from the wrapper.",
+    "Retain the record even if the project is no longer maintained."
+  ]
+}
+{
+  "source_id": "coinalyze_unofficial_python_client",
+  "name": "Coinalyze Unofficial Python Client",
+  "provider": "ivarurdalen Community Project",
+  "description": "Unofficial Python client for the documented Coinalyze REST API. The client wraps the provider's API, implements endpoints, rate limiting, retries and pandas DataFrame conversion. The underlying Coinalyze API is a provider-documented interface; this repository is not an undocumented or reverse-engineered endpoint.",
+  "category": [
+    "derivatives",
+    "funding",
+    "open_interest",
+    "liquidations",
+    "long_short",
+    "market_data"
+  ],
+  "tags": [
+    "unofficial",
+    "python",
+    "community_project",
+    "coinalyze",
+    "derivatives",
+    "funding_rate",
+    "open_interest",
+    "liquidations",
+    "long_short_ratio",
+    "ohlcv",
+    "rest_api"
+  ],
+  "source_type": "community_project",
+  "parent_source_id": null,
+  "related_source_ids": [],
+  "urls": {
+    "website": "https://coinalyze.net/",
+    "github": "https://github.com/ivarurdalen/coinalyze",
+    "documentation": "https://api.coinalyze.net/v1/doc/",
+    "api_reference": "https://api.coinalyze.net/v1/doc/",
+    "license": "https://github.com/ivarurdalen/coinalyze/blob/main/LICENSE",
+    "other": [
+      {
+        "label": "Coinalyze official API documentation",
+        "url": "https://api.coinalyze.net/v1/doc/"
+      },
+      {
+        "label": "Coinalyze Python client repository",
+        "url": "https://github.com/ivarurdalen/coinalyze"
+      }
+    ]
+  },
+  "discovery": {
+    "discovered_at": null,
+    "discovery_method": [
+      "web_search",
+      "github_repository_review",
+      "official_documentation_review"
+    ],
+    "discovered_from": [
+      "https://github.com/ivarurdalen/coinalyze",
+      "https://api.coinalyze.net/v1/doc/"
+    ],
+    "evidence": [
+      "coinalyze_client_evidence_001",
+      "coinalyze_client_evidence_002"
+    ],
+    "evidence_records": [
+      {
+        "evidence_id": "coinalyze_client_evidence_001",
+        "evidence_type": "repository",
+        "reference": "https://github.com/ivarurdalen/coinalyze",
+        "title": "Unofficial Coinalyze Python Client",
+        "description": "Repository identifies itself as an unofficial Python client for the Coinalyze REST API. It describes endpoint coverage, rate limiting, retry handling and pandas DataFrame conversion.",
+        "supports": [
+          "unofficial_python_client",
+          "rest_api_wrapper",
+          "rate_limit_handling",
+          "dataframe_conversion"
+        ],
+        "confidence": 100
+      },
+      {
+        "evidence_id": "coinalyze_client_evidence_002",
+        "evidence_type": "official_documentation",
+        "reference": "https://api.coinalyze.net/v1/doc/",
+        "title": "Coinalyze API Documentation",
+        "description": "Provider documentation describes API-key authentication, a rate limit of 40 API calls per minute per key, historical endpoints for open interest, funding rates, predicted funding rates, liquidations, long-short ratios and OHLCV, and historical retention differences between intraday and daily intervals.",
+        "supports": [
+          "official_rest_api",
+          "api_key_authentication",
+          "rate_limit",
+          "historical_derivatives_data",
+          "ohlcv_history"
+        ],
+        "confidence": 100
+      }
+    ],
+    "discovery_query": "GitHub unofficial Python client Coinalyze API derivatives funding open interest",
+    "discovery_notes": [
+      "The Python client is unofficial.",
+      "The underlying API is documented by Coinalyze.",
+      "The API requires an API key.",
+      "The official documentation states 40 API calls per minute per key.",
+      "Intraday historical data is retained within a limited rolling depth of approximately 1500 to 2000 data points, while daily history is retained without the same stated deletion policy.",
+      "No direct API request or data-quality test has been performed by this project."
+    ]
+  },
+  "access": [
+    {
+      "access_id": "coinalyze_python_rest",
+      "method": "rest_api",
+      "authentication": "api_key",
+      "base_url": "https://api.coinalyze.net/v1",
+      "endpoint": null,
+      "protocol": "HTTPS",
+      "data_formats": [
+        "JSON"
+      ],
+      "rate_limits": {
+        "requests_per_minute": 40,
+        "notes": "Per API key, according to provider documentation.",
+        "evidence": [
+          "coinalyze_client_evidence_002"
+        ]
+      },
+      "credential_requirements": [
+        "Coinalyze API key"
+      ],
+      "availability_status": "unknown",
+      "notes": "Officially documented REST API wrapped by an unofficial Python client. No independent endpoint availability test performed."
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "coinalyze_market_metadata",
+      "name": "Coinalyze Asset Exchange and Market Metadata",
+      "description": "Supported assets, exchanges, spot markets and futures markets.",
+      "dataset_type": "market_data",
+      "data_types": [
+        "asset_id",
+        "asset_symbol",
+        "asset_name",
+        "exchange_name",
+        "exchange_code",
+        "market_symbol",
+        "base_asset",
+        "quote_asset",
+        "contract_type",
+        "market_capabilities"
+      ],
+      "markets": [
+        "spot",
+        "futures"
+      ],
+      "historical_coverage": null,
+      "formats": [
+        "JSON"
+      ],
+      "access_ids": [
+        "coinalyze_python_rest"
+      ],
+      "access_methods": [
+        "rest_api"
+      ],
+      "authentication": "api_key",
+      "availability_status": "unknown",
+      "evidence": [
+        "coinalyze_client_evidence_002"
+      ],
+      "notes": [
+        "Includes assets, exchanges, future-markets and spot-markets endpoints.",
+        "The complete historical availability of metadata is unknown."
+      ]
+    },
+    {
+      "dataset_id": "coinalyze_open_interest",
+      "name": "Coinalyze Open Interest",
+      "description": "Current and historical open-interest data for supported futures markets.",
+      "dataset_type": "open_interest",
+      "data_types": [
+        "open_interest",
+        "open_interest_ohlc",
+        "timestamp"
+      ],
+      "markets": [
+        "futures",
+        "perpetuals"
+      ],
+      "historical_coverage": "Intraday history has a limited rolling retention; daily history is retained according to provider documentation.",
+      "timeframes": [
+        "1min",
+        "5min",
+        "15min",
+        "30min",
+        "1hour",
+        "2hour",
+        "4hour",
+        "6hour",
+        "12hour",
+        "daily"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "access_ids": [
+        "coinalyze_python_rest"
+      ],
+      "access_methods": [
+        "rest_api"
+      ],
+      "authentication": "api_key",
+      "availability_status": "unknown",
+      "evidence": [
+        "coinalyze_client_evidence_002"
+      ],
+      "notes": [
+        "Includes current and historical open interest.",
+        "USD conversion is documented as an optional parameter for relevant endpoints."
+      ]
+    },
+    {
+      "dataset_id": "coinalyze_funding_rates",
+      "name": "Coinalyze Funding and Predicted Funding Rates",
+      "description": "Current funding rates, current predicted funding rates and historical funding-rate series.",
+      "dataset_type": "funding",
+      "data_types": [
+        "funding_rate",
+        "predicted_funding_rate",
+        "funding_timestamp"
+      ],
+      "markets": [
+        "futures",
+        "perpetuals"
+      ],
+      "historical_coverage": "Intraday history has limited rolling retention; daily history is retained according to provider documentation.",
+      "timeframes": [
+        "1min",
+        "5min",
+        "15min",
+        "30min",
+        "1hour",
+        "2hour",
+        "4hour",
+        "6hour",
+        "12hour",
+        "daily"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "access_ids": [
+        "coinalyze_python_rest"
+      ],
+      "access_methods": [
+        "rest_api"
+      ],
+      "authentication": "api_key",
+      "availability_status": "unknown",
+      "evidence": [
+        "coinalyze_client_evidence_002"
+      ],
+      "notes": [
+        "Current, predicted and historical funding endpoints are documented separately.",
+        "Do not assume predicted funding is equivalent to realized funding."
+      ]
+    },
+    {
+      "dataset_id": "coinalyze_liquidation_history",
+      "name": "Coinalyze Liquidation History",
+      "description": "Historical liquidation records and aggregated liquidation values for supported futures markets.",
+      "dataset_type": "liquidations",
+      "data_types": [
+        "liquidation_timestamp",
+        "liquidation_volume",
+        "liquidation_side",
+        "liquidation_value"
+      ],
+      "markets": [
+        "futures",
+        "perpetuals"
+      ],
+      "historical_coverage": "Intraday history has limited rolling retention; daily history is retained according to provider documentation.",
+      "timeframes": [
+        "1min",
+        "5min",
+        "15min",
+        "30min",
+        "1hour",
+        "2hour",
+        "4hour",
+        "6hour",
+        "12hour",
+        "daily"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "access_ids": [
+        "coinalyze_python_rest"
+      ],
+      "access_methods": [
+        "rest_api"
+      ],
+      "authentication": "api_key",
+      "availability_status": "unknown",
+      "evidence": [
+        "coinalyze_client_evidence_002"
+      ],
+      "notes": [
+        "Historical liquidation endpoint is documented.",
+        "Exact field semantics and completeness require separate validation."
+      ]
+    },
+    {
+      "dataset_id": "coinalyze_long_short_ratio",
+      "name": "Coinalyze Long Short Ratio History",
+      "description": "Historical long-short ratio data for supported futures markets.",
+      "dataset_type": "long_short",
+      "data_types": [
+        "long_short_ratio",
+        "long_position_value",
+        "short_position_value",
+        "timestamp"
+      ],
+      "markets": [
+        "futures",
+        "perpetuals"
+      ],
+      "historical_coverage": "Intraday history has limited rolling retention; daily history is retained according to provider documentation.",
+      "timeframes": [
+        "1min",
+        "5min",
+        "15min",
+        "30min",
+        "1hour",
+        "2hour",
+        "4hour",
+        "6hour",
+        "12hour",
+        "daily"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "access_ids": [
+        "coinalyze_python_rest"
+      ],
+      "access_methods": [
+        "rest_api"
+      ],
+      "authentication": "api_key",
+      "availability_status": "unknown",
+      "evidence": [
+        "coinalyze_client_evidence_002"
+      ],
+      "notes": [
+        "Historical long-short ratio endpoint is documented.",
+        "Exact ratio methodology and aggregation semantics require separate inspection."
+      ]
+    },
+    {
+      "dataset_id": "coinalyze_ohlcv_history",
+      "name": "Coinalyze OHLCV History",
+      "description": "Historical OHLCV candle data for supported spot and futures markets.",
+      "dataset_type": "ohlcv",
+      "data_types": [
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "buy_volume",
+        "trade_count",
+        "buy_trade_count",
+        "timestamp"
+      ],
+      "markets": [
+        "spot",
+        "futures"
+      ],
+      "historical_coverage": "Intraday history has limited rolling retention; daily history is retained according to provider documentation.",
+      "timeframes": [
+        "1min",
+        "5min",
+        "15min",
+        "30min",
+        "1hour",
+        "2hour",
+        "4hour",
+        "6hour",
+        "12hour",
+        "daily"
+      ],
+      "formats": [
+        "JSON"
+      ],
+      "access_ids": [
+        "coinalyze_python_rest"
+      ],
+      "access_methods": [
+        "rest_api"
+      ],
+      "authentication": "api_key",
+      "availability_status": "unknown",
+      "evidence": [
+        "coinalyze_client_evidence_002"
+      ],
+      "notes": [
+        "OHLCV history is a separate documented endpoint.",
+        "Buy volume and trade-count fields are indicated in the documented response schema."
+      ]
+    }
+  ],
+  "pricing": {
+    "model": "free",
+    "free_tier": true,
+    "details": "The provider documentation describes the underlying API as free. This does not establish unrestricted collection, storage, commercial use or redistribution permission.",
+    "evidence": [
+      "coinalyze_client_evidence_002"
+    ]
+  },
+  "legal": {
+    "terms_status": "unknown",
+    "access": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "API access requires a provider-issued API key."
+    },
+    "collection": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "No separate collection permission determination."
+    },
+    "storage": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "No separate storage permission determination."
+    },
+    "processing": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "No separate processing permission determination."
+    },
+    "commercial_use": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "No separate commercial-use permission determination."
+    },
+    "redistribution": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "No separate redistribution permission determination."
+    },
+    "public_publication": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "Provider documentation requests attribution for public use; this is not treated as blanket redistribution permission."
+    },
+    "automated_access": {
+      "status": "unknown",
+      "conditions": [],
+      "notes": "Use the documented API and observe its published rate limit."
+    },
+    "scraping": {
+      "status": "not_applicable",
+      "conditions": [],
+      "notes": "This record concerns a documented REST API client."
+    },
+    "license": "MIT",
+    "license_url": "https://github.com/ivarurdalen/coinalyze/blob/main/LICENSE",
+    "restrictions": [
+      "API key required.",
+      "40 API calls per minute per key according to provider documentation.",
+      "The client license does not grant rights to the underlying provider data.",
+      "Provider terms must be reviewed separately."
+    ],
+    "evidence": [
+      "coinalyze_client_evidence_001",
+      "coinalyze_client_evidence_002"
+    ],
+    "notes": "The MIT license applies to the client software repository, not automatically to Coinalyze market data."
+  },
+  "status": {
+    "current": "documented",
+    "verification_methods": [
+      "repository_review",
+      "official_documentation_review"
+    ],
+    "verification_evidence": [
+      "coinalyze_client_evidence_001",
+      "coinalyze_client_evidence_002"
+    ],
+    "notes": [
+      "Repository and provider API documentation have been reviewed.",
+      "No live endpoint tests or historical data validation performed.",
+      "Operational availability remains unknown."
+    ]
+  },
+  "history": [],
+  "technical": {
+    "open_source": true,
+    "repository_url": "https://github.com/ivarurdalen/coinalyze",
+    "programming_languages": [
+      "Python"
+    ],
+    "sdk_languages": [
+      "Python"
+    ],
+    "dependencies": [
+      "httpx",
+      "pyrate-limiter",
+      "httpx-retries",
+      "pandas"
+    ],
+    "notes": [
+      "Provides convenience functions for pandas DataFrame conversion.",
+      "Implements retry handling and rate limiting.",
+      "Repository identifies its license as MIT."
+    ]
+  },
+  "notes": [
+    "This is an unofficial client for an official documented API.",
+    "Keep the client software record separate from the provider's own API record.",
+    "Do not classify the repository as an undocumented endpoint.",
+    "The provider API and the wrapper software have separate licenses and permission boundaries."
+  ]
+}
 }
