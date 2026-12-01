@@ -1056,8 +1056,8 @@
       "Do not implement reverse-engineered decryption or bypass technical protections.",
       "Reassess only when an authorized access method is identified."
     ]
-  }
-]
+    }
+],
   "catalog_metadata": {
   "total_sources": 2,
   "verified_sources": 0,
