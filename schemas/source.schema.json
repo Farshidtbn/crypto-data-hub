@@ -1,0 +1,312 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Farshidtbn/crypto-data-hub/blob/main/schemas/source.schema.json",
+  "title": "Crypto Data Hub Source",
+  "description": "Standard schema for documenting cryptocurrency data sources.",
+  "type": "object",
+  "required": [
+    "source_id",
+    "name",
+    "provider",
+    "category",
+    "discovery",
+    "access",
+    "status"
+  ],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provider": {
+      "type": "string"
+    },
+    "description": {
+      "type": ["string", "null"]
+    },
+    "category": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "discovery": {
+      "type": "object",
+      "required": ["discovered_at", "discovery_method"],
+      "properties": {
+        "discovered_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "discovery_method": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "discovered_from": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "urls": {
+      "type": "object",
+      "properties": {
+        "website": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "documentation": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "api_reference": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "github": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "pricing": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "terms": {
+          "type": ["string", "null"],
+          "format": "uri"
+        }
+      },
+      "additionalProperties": true
+    },
+    "access": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["method", "authentication"],
+        "properties": {
+          "access_id": {
+            "type": "string"
+          },
+          "method": {
+            "type": "string"
+          },
+          "authentication": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": ["string", "null"]
+          },
+          "documentation_url": {
+            "type": ["string", "null"],
+            "format": "uri"
+          },
+          "rate_limits": {
+            "type": ["object", "null"]
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "datasets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "dataset_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "markets": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "symbols": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "timeframes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "historical_coverage": {
+            "type": ["string", "null"]
+          },
+          "update_frequency": {
+            "type": ["string", "null"]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string"
+        },
+        "free_tier": {
+          "type": ["boolean", "null"]
+        },
+        "details": {
+          "type": "string"
+        },
+        "last_checked": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        }
+      },
+      "additionalProperties": true
+    },
+    "legal": {
+      "type": "object",
+      "properties": {
+        "terms_status": {
+          "type": "string"
+        },
+        "storage_allowed": {
+          "type": ["boolean", "null"]
+        },
+        "redistribution_allowed": {
+          "type": ["boolean", "null"]
+        },
+        "commercial_use_allowed": {
+          "type": ["boolean", "null"]
+        },
+        "license": {
+          "type": ["string", "null"]
+        },
+        "evidence_url": {
+          "type": ["string", "null"],
+          "format": "uri"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "status": {
+      "type": "object",
+      "required": ["current"],
+      "properties": {
+        "current": {
+          "type": "string"
+        },
+        "last_verified": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "verification_method": {
+          "type": "string"
+        },
+        "verification_evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "failure_reason": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "completeness": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "reliability": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "timestamp_quality": {
+          "type": ["string", "null"]
+        },
+        "known_limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "event": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": ["timestamp", "event"]
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}
