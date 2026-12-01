@@ -271,7 +271,793 @@
     "separate_from_source_id": true,
     "description": "Use a separate stable identifier for each independently identifiable dataset. Different markets, instruments, timeframes or data products may require separate dataset records when their coverage, access, pricing or permissions differ."
   },
-  "sources": [],
+  "sources": [
+  {
+    "source_id": "tradingview_unofficial_surfaces",
+    "name": "TradingView Unofficial Web Data Surfaces",
+    "provider": "TradingView Inc.",
+    "description": "Unofficial and undocumented web interfaces identified through public community repositories. Candidate interfaces include scanner HTTP requests, chart WebSocket feeds and symbol search. TradingView does not provide a public end-user market-data API for this purpose. This record is for discovery and historical documentation only; automated collection must not be performed without explicit authorization.",
+    "category": [
+      "market_data",
+      "chart_dashboard"
+    ],
+    "tags": [
+      "unofficial",
+      "undocumented",
+      "internal_web_interface",
+      "scanner",
+      "websocket",
+      "symbol_search",
+      "tradingview",
+      "restricted_collection"
+    ],
+    "source_type": "unofficial_interface",
+    "parent_source_id": null,
+    "related_source_ids": [],
+    "urls": {
+      "website": "https://www.tradingview.com/",
+      "documentation": "https://www.tradingview.com/charting-library-docs/latest/connecting_data/datafeed-api/",
+      "terms": "https://www.tradingview.com/policies/",
+      "other": [
+        {
+          "label": "TradingView API access statement",
+          "url": "https://www.tradingview.com/support/solutions/43000474413-i-need-access-to-your-api-in-order-to-get-data-or-indicator-values/"
+        },
+        {
+          "label": "TradingView unofficial WebSocket client",
+          "url": "https://github.com/rongardF/tvdatafeed"
+        },
+        {
+          "label": "TradingView unofficial WebSocket library",
+          "url": "https://github.com/endenwer/tradingview-ws"
+        }
+      ]
+    },
+    "discovery": {
+      "discovered_at": null,
+      "discovery_method": [
+        "web_search",
+        "github_repository_review",
+        "official_terms_review"
+      ],
+      "discovered_from": [
+        "https://github.com/rongardF/tvdatafeed",
+        "https://github.com/endenwer/tradingview-ws",
+        "https://www.tradingview.com/support/solutions/43000474413-i-need-access-to-your-api-in-order-to-get-data-or-indicator-values/",
+        "https://www.tradingview.com/policies/"
+      ],
+      "evidence": [
+        "tv_unofficial_evidence_001",
+        "tv_unofficial_evidence_002",
+        "tv_unofficial_evidence_003"
+      ],
+      "evidence_records": [
+        {
+          "evidence_id": "tv_unofficial_evidence_001",
+          "evidence_type": "official_documentation",
+          "reference": "https://www.tradingview.com/support/solutions/43000474413-i-need-access-to-your-api-in-order-to-get-data-or-indicator-values/",
+          "title": "TradingView API access statement",
+          "description": "TradingView states that it does not currently provide an API giving users access to market data or indicator values.",
+          "supports": [
+            "absence_of_public_market_data_api"
+          ],
+          "confidence": 100
+        },
+        {
+          "evidence_id": "tv_unofficial_evidence_002",
+          "evidence_type": "terms_of_service",
+          "reference": "https://www.tradingview.com/policies/",
+          "title": "TradingView Terms of Use and Policies",
+          "description": "The current policy restricts automated data collection, access to internal or undocumented endpoints, non-display processing and database construction without express authorization.",
+          "supports": [
+            "automated_access_restrictions",
+            "scraping_restrictions",
+            "collection_restrictions",
+            "storage_restrictions",
+            "processing_restrictions",
+            "redistribution_restrictions"
+          ],
+          "confidence": 100
+        },
+        {
+          "evidence_id": "tv_unofficial_evidence_003",
+          "evidence_type": "repository",
+          "reference": "https://github.com/rongardF/tvdatafeed",
+          "title": "tvDatafeed community repository",
+          "description": "Community implementation identifies TradingView symbol search and chart WebSocket interfaces and documents historical candle retrieval. This is third-party evidence, not provider authorization or an official API specification.",
+          "supports": [
+            "unofficial_websocket_interface",
+            "symbol_search_interface",
+            "historical_ohlcv_candidate"
+          ],
+          "confidence": 90
+        }
+      ],
+      "discovery_query": "TradingView undocumented scanner HTTP API, chart WebSocket and symbol search interfaces",
+      "discovery_notes": [
+        "The exact current operational state of the discovered interfaces has not been tested.",
+        "Scanner endpoint paths and supported request fields require separate evidence before being recorded as confirmed.",
+        "Community libraries are discovery evidence only.",
+        "Do not use internal interfaces for automated collection without explicit written authorization."
+      ]
+    },
+    "access": [
+      {
+        "access_id": "tv_unofficial_scanner_http",
+        "method": "rest_api",
+        "authentication": "unknown",
+        "base_url": "https://scanner.tradingview.com",
+        "endpoint": null,
+        "protocol": "HTTP POST",
+        "data_formats": [
+          "JSON"
+        ],
+        "availability_status": "unknown",
+        "notes": "Third-party projects identify this host as a scanner interface for quotes, technical ratings and precomputed indicators. The exact route and current availability have not been independently verified."
+      },
+      {
+        "access_id": "tv_unofficial_chart_websocket",
+        "method": "websocket_chart",
+        "authentication": "unknown",
+        "base_url": "wss://data.tradingview.com",
+        "endpoint": "/socket.io/websocket",
+        "protocol": "WebSocket",
+        "data_formats": [
+          "JSON",
+          "framed WebSocket messages"
+        ],
+        "availability_status": "unknown",
+        "notes": "The endpoint path is referenced in community source code. No connection or operational test has been performed. This is an undocumented interface and is not authorized for automated collection by default."
+      },
+      {
+        "access_id": "tv_unofficial_symbol_search",
+        "method": "rest_api",
+        "authentication": "unknown",
+        "base_url": "https://symbol-search.tradingview.com",
+        "endpoint": "/symbol_search/",
+        "protocol": "HTTP",
+        "data_formats": [
+          "JSON"
+        ],
+        "availability_status": "unknown",
+        "notes": "Symbol-search interface referenced in community source code. Current availability, request limits and permitted automated use remain unverified."
+      }
+    ],
+    "datasets": [
+      {
+        "dataset_id": "tv_unofficial_chart_ohlcv",
+        "name": "TradingView Chart OHLCV",
+        "description": "Historical and chart-stream candle data exposed through the undocumented chart interface, as described by community implementations.",
+        "dataset_type": "ohlcv",
+        "data_types": [
+          "open",
+          "high",
+          "low",
+          "close",
+          "volume",
+          "candle_timestamp"
+        ],
+        "markets": [
+          "crypto",
+          "forex",
+          "stocks",
+          "commodities"
+        ],
+        "timeframes": [
+          "1m",
+          "3m",
+          "5m",
+          "15m",
+          "30m",
+          "45m",
+          "1h",
+          "2h",
+          "4h",
+          "1d",
+          "1w",
+          "1M"
+        ],
+        "historical_coverage": null,
+        "historical_start": null,
+        "historical_end": null,
+        "update_frequency": null,
+        "timestamp_timezone": "unknown",
+        "timestamp_semantics": "unknown",
+        "granularity": [
+          "1m",
+          "3m",
+          "5m",
+          "15m",
+          "30m",
+          "45m",
+          "1h",
+          "2h",
+          "4h",
+          "1d",
+          "1w",
+          "1M"
+        ],
+        "formats": [
+          "JSON"
+        ],
+        "access_ids": [
+          "tv_unofficial_chart_websocket"
+        ],
+        "access_methods": [
+          "websocket_chart"
+        ],
+        "authentication": "unknown",
+        "availability_status": "unknown",
+        "evidence": [
+          "tv_unofficial_evidence_003"
+        ],
+        "notes": [
+          "Timeframe list reflects intervals referenced by community implementations, not a verified complete provider capability list.",
+          "Historical depth and data completeness are unknown.",
+          "Not approved for automated collection or database ingestion."
+        ]
+      },
+      {
+        "dataset_id": "tv_unofficial_scanner_snapshot",
+        "name": "TradingView Scanner Market Snapshot",
+        "description": "Market scanner information and calculated technical fields identified by third-party projects.",
+        "dataset_type": "market_data",
+        "data_types": [
+          "quotes",
+          "technical_ratings",
+          "precomputed_indicators"
+        ],
+        "markets": [
+          "crypto"
+        ],
+        "historical_coverage": null,
+        "update_frequency": null,
+        "timestamp_timezone": "unknown",
+        "timestamp_semantics": "unknown",
+        "formats": [
+          "JSON"
+        ],
+        "access_ids": [
+          "tv_unofficial_scanner_http"
+        ],
+        "access_methods": [
+          "rest_api"
+        ],
+        "authentication": "unknown",
+        "availability_status": "unknown",
+        "evidence": [
+          "tv_unofficial_evidence_003"
+        ],
+        "notes": [
+          "Snapshot interface only; historical scanner snapshots have not been established.",
+          "Exact fields and request schema require separate verification."
+        ]
+      }
+    ],
+    "pricing": {
+      "model": "unknown",
+      "free_tier": null,
+      "details": "No independent pricing determination for these undocumented interfaces."
+    },
+    "legal": {
+      "terms_status": "reviewed",
+      "access": {
+        "status": "restricted",
+        "conditions": [
+          "Manual use through permitted TradingView interfaces is distinct from automated access to undocumented endpoints.",
+          "Automated access requires express authorization where applicable."
+        ],
+        "evidence": [
+          "tv_unofficial_evidence_002"
+        ]
+      },
+      "collection": {
+        "status": "prohibited",
+        "conditions": [
+          "Automated collection through internal or undocumented endpoints is prohibited unless expressly authorized."
+        ],
+        "evidence": [
+          "tv_unofficial_evidence_002"
+        ]
+      },
+      "storage": {
+        "status": "prohibited",
+        "conditions": [
+          "Copying and storing TradingView content for database or dataset construction requires applicable express authorization."
+        ],
+        "evidence": [
+          "tv_unofficial_evidence_002"
+        ]
+      },
+      "processing": {
+        "status": "prohibited",
+        "conditions": [
+          "Non-display processing is restricted unless expressly authorized."
+        ],
+        "evidence": [
+          "tv_unofficial_evidence_002"
+        ]
+      },
+      "commercial_use": {
+        "status": "prohibited",
+        "conditions": [
+          "Commercial use requires applicable separate permission."
+        ],
+        "evidence": [
+          "tv_unofficial_evidence_002"
+        ]
+      },
+      "redistribution": {
+        "status": "prohibited",
+        "conditions": [
+          "Redistribution requires applicable express permission from TradingView and relevant data providers."
+        ],
+        "evidence": [
+          "tv_unofficial_evidence_002"
+        ]
+      },
+      "public_publication": {
+        "status": "prohibited",
+        "conditions": [
+          "Publication or distribution of collected data is not authorized by this discovery record."
+        ],
+        "evidence": [
+          "tv_unofficial_evidence_002"
+        ]
+      },
+      "automated_access": {
+        "status": "prohibited",
+        "conditions": [
+          "Automated access to internal or undocumented endpoints is prohibited without express authorization."
+        ],
+        "evidence": [
+          "tv_unofficial_evidence_002"
+        ]
+      },
+      "scraping": {
+        "status": "prohibited",
+        "conditions": [
+          "Automated scraping and extraction are prohibited without express authorization."
+        ],
+        "evidence": [
+          "tv_unofficial_evidence_002"
+        ]
+      },
+      "terms_url": "https://www.tradingview.com/policies/",
+      "restrictions": [
+        "Display-only data license.",
+        "No unauthorized automated collection.",
+        "No unauthorized database construction.",
+        "No unauthorized non-display processing.",
+        "No unauthorized redistribution."
+      ],
+      "evidence": [
+        "tv_unofficial_evidence_002"
+      ],
+      "notes": "This source is retained for discovery completeness and historical reference. It is not approved as a data collection source."
+    },
+    "status": {
+      "current": "documented",
+      "verification_methods": [
+        "documentation_review",
+        "community_repository_review",
+        "terms_review"
+      ],
+      "verification_evidence": [
+        "tv_unofficial_evidence_001",
+        "tv_unofficial_evidence_002",
+        "tv_unofficial_evidence_003"
+      ],
+      "notes": [
+        "Source identity and candidate interfaces documented.",
+        "No endpoint availability test performed.",
+        "Documented does not mean operational or authorized for collection."
+      ]
+    },
+    "history": [],
+    "notes": [
+      "Retain this record even though collection is not authorized.",
+      "Do not treat third-party libraries as provider-supported APIs.",
+      "Reassess only if explicit written authorization or a permitted interface becomes available."
+    ]
+  },
+  {
+    "source_id": "coinglass_unofficial_internal_api",
+    "name": "CoinGlass Unofficial Internal Web API",
+    "provider": "CoinGlass",
+    "description": "Undocumented web-facing API routes identified by public community repositories and network observations. Discovered categories include spot indicators, futures statistics, market indices and ETF flows. Some responses are reported to use encrypted payloads. This record documents discovery leads only and does not authorize reverse engineering, decryption or automated collection.",
+    "category": [
+      "market_data",
+      "derivatives",
+      "funding",
+      "open_interest",
+      "liquidations",
+      "long_short",
+      "etf",
+      "sentiment"
+    ],
+    "tags": [
+      "unofficial",
+      "undocumented",
+      "internal_web_api",
+      "coinglass",
+      "crypto_derivatives",
+      "encrypted_response_reported"
+    ],
+    "source_type": "unofficial_interface",
+    "parent_source_id": null,
+    "related_source_ids": [],
+    "urls": {
+      "website": "https://www.coinglass.com/",
+      "other": [
+        {
+          "label": "Community reverse-engineering repository",
+          "url": "https://github.com/xeronsh/coinglass-decrypt"
+        },
+        {
+          "label": "Official CoinGlass API documentation",
+          "url": "https://docs.coinglass.com/reference/endpoint-overview"
+        },
+        {
+          "label": "Community endpoint observations",
+          "url": "https://github.com/xieburoucoco/spider-hub"
+        }
+      ]
+    },
+    "discovery": {
+      "discovered_at": null,
+      "discovery_method": [
+        "web_search",
+        "github_repository_review",
+        "third_party_endpoint_catalog_review"
+      ],
+      "discovered_from": [
+        "https://github.com/xeronsh/coinglass-decrypt",
+        "https://github.com/xieburoucoco/spider-hub",
+        "https://docs.coinglass.com/reference/endpoint-overview"
+      ],
+      "evidence": [
+        "cg_unofficial_evidence_001",
+        "cg_unofficial_evidence_002",
+        "cg_unofficial_evidence_003"
+      ],
+      "evidence_records": [
+        {
+          "evidence_id": "cg_unofficial_evidence_001",
+          "evidence_type": "repository",
+          "reference": "https://github.com/xeronsh/coinglass-decrypt",
+          "title": "CoinGlass Decrypt community repository",
+          "description": "A third-party repository documents internal CoinGlass routes, encrypted response formats and a reverse-engineered decryption implementation. Its operational claims are not independently verified here.",
+          "supports": [
+            "internal_api_candidate",
+            "spot_indicator_routes",
+            "futures_statistics_routes",
+            "index_routes",
+            "etf_flow_routes",
+            "encrypted_response_reported"
+          ],
+          "confidence": 90,
+          "notes": "The decryption implementation is not approved for use in this project."
+        },
+        {
+          "evidence_id": "cg_unofficial_evidence_002",
+          "evidence_type": "official_documentation",
+          "reference": "https://docs.coinglass.com/reference/endpoint-overview",
+          "title": "CoinGlass official API endpoint overview",
+          "description": "Official documentation lists supported API endpoints and states that endpoints outside the documented interface are unsupported and carry no guarantees.",
+          "supports": [
+            "official_vs_undocumented_interface_distinction",
+            "unsupported_endpoint_warning"
+          ],
+          "confidence": 100
+        },
+        {
+          "evidence_id": "cg_unofficial_evidence_003",
+          "evidence_type": "community_report",
+          "reference": "https://github.com/xieburoucoco/spider-hub",
+          "title": "Community CoinGlass endpoint observations",
+          "description": "Community project lists additional capi.coinglass.com routes and reports sample responses. These observations are discovery leads, not independent operational verification.",
+          "supports": [
+            "additional_internal_route_candidates"
+          ],
+          "confidence": 75
+        }
+      ],
+      "discovery_query": "CoinGlass undocumented capi.coinglass.com internal web API endpoints",
+      "discovery_notes": [
+        "Endpoint paths are sourced from community research and have not been tested in this project.",
+        "Some community reports describe encrypted responses and reverse-engineered decryption.",
+        "Do not bypass encryption or other technical protections.",
+        "Officially documented CoinGlass API endpoints will be cataloged separately in the later official API phase."
+      ]
+    },
+    "access": [
+      {
+        "access_id": "cg_internal_spot_rsi",
+        "method": "rest_api",
+        "authentication": "unknown",
+        "base_url": "https://capi.coinglass.com",
+        "endpoint": "/api/spot/rsi/list",
+        "protocol": "HTTP GET",
+        "data_formats": [
+          "JSON"
+        ],
+        "availability_status": "unknown",
+        "notes": "Route reported by a community repository. Response encryption is reported. No request or decryption test performed."
+      },
+      {
+        "access_id": "cg_internal_futures_statistics",
+        "method": "rest_api",
+        "authentication": "unknown",
+        "base_url": "https://capi.coinglass.com",
+        "endpoint": "/api/futures/home/statistics",
+        "protocol": "HTTP GET",
+        "data_formats": [
+          "JSON"
+        ],
+        "availability_status": "unknown",
+        "notes": "Route reported by a community repository for futures dashboard statistics. No operational test performed."
+      },
+      {
+        "access_id": "cg_internal_index_data",
+        "method": "rest_api",
+        "authentication": "unknown",
+        "base_url": "https://capi.coinglass.com",
+        "endpoint": "/api/index/cgdi",
+        "protocol": "HTTP GET",
+        "data_formats": [
+          "JSON"
+        ],
+        "availability_status": "unknown",
+        "notes": "Route reported by a community repository for CoinGlass Digital Currency Index data. No operational test performed."
+      },
+      {
+        "access_id": "cg_internal_etf_flow",
+        "method": "rest_api",
+        "authentication": "unknown",
+        "base_url": "https://capi.coinglass.com",
+        "endpoint": "/api/etf/flow",
+        "protocol": "HTTP GET",
+        "data_formats": [
+          "JSON"
+        ],
+        "availability_status": "unknown",
+        "notes": "Route reported by a community repository for ETF flow data. No operational test performed."
+      }
+    ],
+    "datasets": [
+      {
+        "dataset_id": "cg_internal_spot_rsi",
+        "name": "CoinGlass Internal Spot RSI Data",
+        "description": "Spot market RSI ranking and indicator values reported by a community endpoint catalog.",
+        "dataset_type": "market_data",
+        "data_types": [
+          "spot_rsi",
+          "technical_indicators",
+          "market_metrics"
+        ],
+        "markets": [
+          "crypto_spot"
+        ],
+        "historical_coverage": null,
+        "update_frequency": null,
+        "timestamp_timezone": "unknown",
+        "timestamp_semantics": "unknown",
+        "formats": [
+          "JSON"
+        ],
+        "access_ids": [
+          "cg_internal_spot_rsi"
+        ],
+        "access_methods": [
+          "rest_api"
+        ],
+        "authentication": "unknown",
+        "availability_status": "unknown",
+        "evidence": [
+          "cg_unofficial_evidence_001"
+        ],
+        "notes": [
+          "Historical depth and symbol coverage are unknown.",
+          "Reported encrypted payloads must not be reverse-engineered or decrypted without authorization."
+        ]
+      },
+      {
+        "dataset_id": "cg_internal_futures_statistics",
+        "name": "CoinGlass Internal Futures Dashboard Statistics",
+        "description": "Futures dashboard statistics reported by a community endpoint catalog.",
+        "dataset_type": "derivatives",
+        "data_types": [
+          "futures_market_statistics",
+          "open_interest",
+          "funding_statistics",
+          "liquidation_statistics",
+          "long_short_statistics"
+        ],
+        "markets": [
+          "crypto_derivatives"
+        ],
+        "historical_coverage": null,
+        "update_frequency": null,
+        "timestamp_timezone": "unknown",
+        "timestamp_semantics": "unknown",
+        "formats": [
+          "JSON"
+        ],
+        "access_ids": [
+          "cg_internal_futures_statistics"
+        ],
+        "access_methods": [
+          "rest_api"
+        ],
+        "authentication": "unknown",
+        "availability_status": "unknown",
+        "evidence": [
+          "cg_unofficial_evidence_001"
+        ],
+        "notes": [
+          "The exact field set and historical coverage are unknown.",
+          "The data types listed are discovery categories, not a verified complete response schema."
+        ]
+      },
+      {
+        "dataset_id": "cg_internal_cgdi_index",
+        "name": "CoinGlass Digital Currency Index",
+        "description": "Index values reported through an undocumented CoinGlass route.",
+        "dataset_type": "market_data",
+        "data_types": [
+          "digital_currency_index"
+        ],
+        "markets": [
+          "crypto"
+        ],
+        "historical_coverage": null,
+        "update_frequency": null,
+        "timestamp_timezone": "unknown",
+        "timestamp_semantics": "unknown",
+        "formats": [
+          "JSON"
+        ],
+        "access_ids": [
+          "cg_internal_index_data"
+        ],
+        "access_methods": [
+          "rest_api"
+        ],
+        "authentication": "unknown",
+        "availability_status": "unknown",
+        "evidence": [
+          "cg_unofficial_evidence_001"
+        ],
+        "notes": [
+          "Index definition, calculation methodology, historical depth and licensing are unknown."
+        ]
+      },
+      {
+        "dataset_id": "cg_internal_etf_flow",
+        "name": "CoinGlass Internal ETF Flow Data",
+        "description": "ETF flow data reported through an undocumented CoinGlass route.",
+        "dataset_type": "etf_data",
+        "data_types": [
+          "etf_flows",
+          "institutional_market_metrics"
+        ],
+        "markets": [
+          "crypto"
+        ],
+        "historical_coverage": null,
+        "update_frequency": null,
+        "timestamp_timezone": "unknown",
+        "timestamp_semantics": "unknown",
+        "formats": [
+          "JSON"
+        ],
+        "access_ids": [
+          "cg_internal_etf_flow"
+        ],
+        "access_methods": [
+          "rest_api"
+        ],
+        "authentication": "unknown",
+        "availability_status": "unknown",
+        "evidence": [
+          "cg_unofficial_evidence_001"
+        ],
+        "notes": [
+          "Historical coverage, update frequency, accuracy and permission status are unknown."
+        ]
+      }
+    ],
+    "pricing": {
+      "model": "unknown",
+      "free_tier": null,
+      "details": "No pricing determination for undocumented internal routes."
+    },
+    "legal": {
+      "terms_status": "not_reviewed",
+      "access": {
+        "status": "unknown",
+        "conditions": [],
+        "notes": "No permission conclusion for undocumented internal routes."
+      },
+      "collection": {
+        "status": "unknown",
+        "conditions": [],
+        "notes": "Automated collection permission has not been established."
+      },
+      "storage": {
+        "status": "unknown",
+        "conditions": [],
+        "notes": "Storage permission has not been established."
+      },
+      "processing": {
+        "status": "unknown",
+        "conditions": [],
+        "notes": "Processing permission has not been established."
+      },
+      "commercial_use": {
+        "status": "unknown",
+        "conditions": [],
+        "notes": "Commercial-use permission has not been established."
+      },
+      "redistribution": {
+        "status": "unknown",
+        "conditions": [],
+        "notes": "Redistribution permission has not been established."
+      },
+      "public_publication": {
+        "status": "unknown",
+        "conditions": [],
+        "notes": "Public-publication permission has not been established."
+      },
+      "automated_access": {
+        "status": "unknown",
+        "conditions": [],
+        "notes": "Automated access permission has not been established."
+      },
+      "scraping": {
+        "status": "unknown",
+        "conditions": [],
+        "notes": "Scraping permission has not been established."
+      },
+      "restrictions": [
+        "Undocumented interface.",
+        "Official CoinGlass documentation does not support endpoints outside its documented API.",
+        "Do not bypass encryption, authentication or technical access controls."
+      ],
+      "evidence": [
+        "cg_unofficial_evidence_001",
+        "cg_unofficial_evidence_002"
+      ],
+      "notes": "This record is retained for discovery completeness. Do not use the reverse-engineered decryption project or collect data through these routes unless authorization and permitted access are independently established."
+    },
+    "status": {
+      "current": "discovered",
+      "verification_methods": [
+        "community_repository_review",
+        "official_documentation_review"
+      ],
+      "verification_evidence": [
+        "cg_unofficial_evidence_001",
+        "cg_unofficial_evidence_002",
+        "cg_unofficial_evidence_003"
+      ],
+      "notes": [
+        "Candidate routes identified from public community research.",
+        "No direct endpoint tests performed.",
+        "No authentication, response, freshness or historical-coverage verification performed.",
+        "Not operationally verified."
+      ]
+    },
+    "history": [],
+    "notes": [
+      "Keep undocumented routes separate from the official CoinGlass API.",
+      "Preserve all route discoveries even if they later become inactive.",
+      "Do not implement reverse-engineered decryption or bypass technical protections.",
+      "Reassess only when an authorized access method is identified."
+    ]
+  }
+]
   "catalog_metadata": {
     "total_sources": 0,
     "verified_sources": 0,
