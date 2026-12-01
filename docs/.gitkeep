@@ -1,0 +1,8 @@
+src/discovery/.gitkeep
+src/collectors/.gitkeep
+src/common/.gitkeep
+src/validation/.gitkeep
+src/normalization/.gitkeep
+src/archival/.gitkeep
+tests/.gitkeep
+.github/workflows/.gitkeep
