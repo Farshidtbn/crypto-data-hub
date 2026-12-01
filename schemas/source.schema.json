@@ -1,9 +1,10 @@
 
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Farshidtbn/crypto-data-hub/blob/main/schemas/source.schema.json",
+  "$id": "https://raw.githubusercontent.com/Farshidtbn/crypto-data-hub/main/schemas/source.schema.json",
   "title": "Crypto Data Hub Source",
-  "description": "Standard schema for documenting cryptocurrency data sources.",
+  "description": "Comprehensive schema for discovering, documenting, evaluating, accessing, collecting, validating and preserving cryptocurrency data sources and their datasets. Discovery is intentionally broad; operational, legal and data-quality assessments must be evidence-based.",
+  "version": "1.1.0",
   "type": "object",
   "required": [
     "source_id",
@@ -14,17 +15,235 @@
     "access",
     "status"
   ],
+  "$defs": {
+    "sourceStatus": {
+      "type": "string",
+      "enum": [
+        "discovered",
+        "documented",
+        "testing",
+        "operational",
+        "limited",
+        "degraded",
+        "inactive",
+        "deprecated",
+        "blocked",
+        "unknown"
+      ]
+    },
+    "authenticationType": {
+      "type": "string",
+      "enum": [
+        "none",
+        "api_key",
+        "api_secret",
+        "oauth",
+        "wallet_signature",
+        "account_login",
+        "session_cookie",
+        "unknown"
+      ]
+    },
+    "accessMethod": {
+      "type": "string",
+      "enum": [
+        "rest_api",
+        "websocket",
+        "graphql",
+        "rpc",
+        "sdk",
+        "web_page",
+        "web_chart",
+        "websocket_chart",
+        "scraping",
+        "download",
+        "file_archive",
+        "rss",
+        "github_repository",
+        "database",
+        "other",
+        "unknown"
+      ]
+    },
+    "sourceCategory": {
+      "type": "string",
+      "enum": [
+        "exchange",
+        "aggregator",
+        "market_data",
+        "derivatives",
+        "onchain",
+        "blockchain_explorer",
+        "rpc_provider",
+        "dex",
+        "defi",
+        "stablecoin",
+        "etf",
+        "options",
+        "volatility",
+        "orderbook",
+        "trades",
+        "funding",
+        "open_interest",
+        "liquidations",
+        "long_short",
+        "sentiment",
+        "social",
+        "news",
+        "research",
+        "github_project",
+        "historical_dataset",
+        "academic_dataset",
+        "chart_dashboard",
+        "other",
+        "unknown"
+      ]
+    },
+    "permissionStatus": {
+      "type": "string",
+      "enum": [
+        "allowed",
+        "restricted",
+        "prohibited",
+        "unknown",
+        "not_applicable"
+      ]
+    },
+    "uriOrNull": {
+      "type": ["string", "null"],
+      "format": "uri"
+    },
+    "dateTimeOrNull": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "evidenceItem": {
+      "type": "object",
+      "required": [
+        "evidence_type",
+        "reference"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string"
+        },
+        "evidence_type": {
+          "type": "string",
+          "enum": [
+            "official_documentation",
+            "official_announcement",
+            "api_response",
+            "web_response",
+            "repository",
+            "source_code",
+            "terms_of_service",
+            "license",
+            "pricing_page",
+            "test_result",
+            "third_party_report",
+            "community_report",
+            "historical_record",
+            "manual_observation",
+            "other",
+            "unknown"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": ["string", "null"]
+        },
+        "description": {
+          "type": ["string", "null"]
+        },
+        "observed_at": {
+          "$ref": "#/$defs/dateTimeOrNull"
+        },
+        "published_at": {
+          "$ref": "#/$defs/dateTimeOrNull"
+        },
+        "retrieved_at": {
+          "$ref": "#/$defs/dateTimeOrNull"
+        },
+        "supports": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "confidence": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": true
+    },
+    "permission": {
+      "type": "object",
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/permissionStatus"
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evidence_urls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          }
+        },
+        "reviewed_at": {
+          "$ref": "#/$defs/dateTimeOrNull"
+        },
+        "reviewed_by": {
+          "type": ["string", "null"]
+        },
+        "notes": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": true
+    }
+  },
   "properties": {
     "source_id": {
       "type": "string",
-      "pattern": "^[a-z0-9][a-z0-9_-]*$"
+      "pattern": "^[a-z0-9][a-z0-9_-]*$",
+      "minLength": 2,
+      "description": "Stable unique identifier for the source. Must not be reused for a different source."
     },
     "name": {
       "type": "string",
       "minLength": 1
     },
     "provider": {
-      "type": "string"
+      "type": "string",
+      "minLength": 1,
+      "description": "Organization, project, platform or entity providing or maintaining the source."
     },
     "description": {
       "type": ["string", "null"]
@@ -32,31 +251,115 @@
     "category": {
       "type": "array",
       "items": {
-        "type": "string"
+        "$ref": "#/$defs/sourceCategory"
       },
       "minItems": 1,
       "uniqueItems": true
     },
     "tags": {
-      "type": "array",
-      "items": {
-        "type": "string"
+      "$ref": "#/$defs/stringArray"
+    },
+    "source_type": {
+      "type": ["string", "null"],
+      "enum": [
+        "official_provider",
+        "unofficial_interface",
+        "community_project",
+        "open_source_project",
+        "commercial_service",
+        "public_dataset",
+        "academic_resource",
+        "research_project",
+        "web_resource",
+        "unknown",
+        null
+      ]
+    },
+    "parent_source_id": {
+      "type": ["string", "null"],
+      "description": "Optional parent source identifier when this source is a component, interface or subsidiary of another source."
+    },
+    "related_source_ids": {
+      "$ref": "#/$defs/stringArray"
+    },
+    "urls": {
+      "type": "object",
+      "properties": {
+        "website": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "documentation": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "api_reference": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "github": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "pricing": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "terms": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "privacy_policy": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "license": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "status_page": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "changelog": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "support": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "blog": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "other": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              }
+            },
+            "required": [
+              "label",
+              "url"
+            ],
+            "additionalProperties": true
+          }
+        }
       },
-      "uniqueItems": true
+      "additionalProperties": true
     },
     "discovery": {
       "type": "object",
-      "required": ["discovered_at", "discovery_method"],
+      "required": [
+        "discovered_at",
+        "discovery_method"
+      ],
       "properties": {
         "discovered_at": {
-          "type": ["string", "null"],
-          "format": "date-time"
+          "$ref": "#/$defs/dateTimeOrNull"
         },
         "discovery_method": {
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "minItems": 1
         },
         "discovered_from": {
           "type": "array",
@@ -70,36 +373,33 @@
           "items": {
             "type": "string"
           }
-        }
-      },
-      "additionalProperties": true
-    },
-    "urls": {
-      "type": "object",
-      "properties": {
-        "website": {
-          "type": ["string", "null"],
-          "format": "uri"
         },
-        "documentation": {
-          "type": ["string", "null"],
-          "format": "uri"
+        "evidence_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceItem"
+          }
         },
-        "api_reference": {
-          "type": ["string", "null"],
-          "format": "uri"
+        "discovery_query": {
+          "type": ["string", "null"]
         },
-        "github": {
-          "type": ["string", "null"],
-          "format": "uri"
+        "discovery_run_id": {
+          "type": ["string", "null"]
         },
-        "pricing": {
-          "type": ["string", "null"],
-          "format": "uri"
+        "discovery_agent": {
+          "type": ["string", "null"]
         },
-        "terms": {
-          "type": ["string", "null"],
-          "format": "uri"
+        "first_seen_at": {
+          "$ref": "#/$defs/dateTimeOrNull"
+        },
+        "last_seen_at": {
+          "$ref": "#/$defs/dateTimeOrNull"
+        },
+        "discovery_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": true
@@ -108,26 +408,106 @@
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["method", "authentication"],
+        "required": [
+          "method",
+          "authentication"
+        ],
         "properties": {
           "access_id": {
             "type": "string"
           },
           "method": {
-            "type": "string"
+            "$ref": "#/$defs/accessMethod"
           },
           "authentication": {
-            "type": "string"
+            "$ref": "#/$defs/authenticationType"
           },
           "endpoint": {
             "type": ["string", "null"]
           },
+          "base_url": {
+            "$ref": "#/$defs/uriOrNull"
+          },
           "documentation_url": {
-            "type": ["string", "null"],
-            "format": "uri"
+            "$ref": "#/$defs/uriOrNull"
+          },
+          "version": {
+            "type": ["string", "null"]
+          },
+          "api_version": {
+            "type": ["string", "null"]
+          },
+          "protocol": {
+            "type": ["string", "null"]
+          },
+          "data_formats": {
+            "$ref": "#/$defs/stringArray"
           },
           "rate_limits": {
-            "type": ["object", "null"]
+            "type": ["object", "null"],
+            "properties": {
+              "requests_per_second": {
+                "type": ["number", "null"]
+              },
+              "requests_per_minute": {
+                "type": ["number", "null"]
+              },
+              "requests_per_hour": {
+                "type": ["number", "null"]
+              },
+              "requests_per_day": {
+                "type": ["number", "null"]
+              },
+              "weight_limit": {
+                "type": ["number", "null"]
+              },
+              "burst_limit": {
+                "type": ["number", "null"]
+              },
+              "concurrency_limit": {
+                "type": ["number", "null"]
+              },
+              "notes": {
+                "type": ["string", "null"]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true
+          },
+          "credential_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "network_requirements": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "geographic_restrictions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "availability_status": {
+            "$ref": "#/$defs/sourceStatus"
+          },
+          "last_tested_at": {
+            "$ref": "#/$defs/dateTimeOrNull"
+          },
+          "test_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           },
           "notes": {
             "type": "string"
@@ -142,7 +522,8 @@
         "type": "object",
         "properties": {
           "dataset_id": {
-            "type": "string"
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_-]*$"
           },
           "name": {
             "type": "string"
@@ -150,29 +531,161 @@
           "description": {
             "type": "string"
           },
+          "dataset_type": {
+            "type": ["string", "null"],
+            "enum": [
+              "market_data",
+              "ohlcv",
+              "trades",
+              "orderbook",
+              "ticker",
+              "derivatives",
+              "funding",
+              "open_interest",
+              "liquidations",
+              "long_short",
+              "options",
+              "volatility",
+              "onchain",
+              "block_data",
+              "transactions",
+              "wallet_data",
+              "dex_data",
+              "defi_data",
+              "stablecoin_data",
+              "etf_data",
+              "social_data",
+              "sentiment",
+              "news",
+              "research",
+              "other",
+              "unknown",
+              null
+            ]
+          },
+          "data_types": {
+            "$ref": "#/$defs/stringArray"
+          },
           "markets": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+            "$ref": "#/$defs/stringArray"
+          },
+          "exchanges": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "chains": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "protocols": {
+            "$ref": "#/$defs/stringArray"
           },
           "symbols": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+            "$ref": "#/$defs/stringArray"
           },
           "timeframes": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            }
+            "$ref": "#/$defs/stringArray"
+          },
+          "quote_currencies": {
+            "$ref": "#/$defs/stringArray"
           },
           "historical_coverage": {
             "type": ["string", "null"]
           },
+          "historical_start": {
+            "$ref": "#/$defs/dateTimeOrNull"
+          },
+          "historical_end": {
+            "$ref": "#/$defs/dateTimeOrNull"
+          },
           "update_frequency": {
             "type": ["string", "null"]
+          },
+          "publication_delay": {
+            "type": ["string", "null"]
+          },
+          "timestamp_timezone": {
+            "type": ["string", "null"]
+          },
+          "timestamp_semantics": {
+            "type": ["string", "null"]
+          },
+          "granularity": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "formats": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "compression_formats": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "access_ids": {
+            "$ref": "#/$defs/stringArray"
+          },
+          "access_methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/accessMethod"
+            },
+            "uniqueItems": true
+          },
+          "authentication": {
+            "$ref": "#/$defs/authenticationType"
+          },
+          "pricing": {
+            "type": ["object", "null"],
+            "properties": {
+              "model": {
+                "type": "string"
+              },
+              "free_tier": {
+                "type": ["boolean", "null"]
+              },
+              "details": {
+                "type": ["string", "null"]
+              },
+              "price": {
+                "type": ["number", "null"]
+              },
+              "currency": {
+                "type": ["string", "null"]
+              },
+              "billing_period": {
+                "type": ["string", "null"]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "additionalProperties": true
+          },
+          "legal": {
+            "type": ["object", "null"],
+            "description": "Dataset-specific permissions override or refine source-level permissions when documented.",
+            "additionalProperties": true
+          },
+          "quality": {
+            "type": ["object", "null"],
+            "additionalProperties": true
+          },
+          "availability_status": {
+            "$ref": "#/$defs/sourceStatus"
+          },
+          "last_checked_at": {
+            "$ref": "#/$defs/dateTimeOrNull"
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "additionalProperties": true
@@ -182,7 +695,18 @@
       "type": "object",
       "properties": {
         "model": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "free",
+            "freemium",
+            "paid",
+            "usage_based",
+            "subscription",
+            "one_time",
+            "custom",
+            "unknown",
+            "not_applicable"
+          ]
         },
         "free_tier": {
           "type": ["boolean", "null"]
@@ -190,54 +714,177 @@
         "details": {
           "type": "string"
         },
+        "price": {
+          "type": ["number", "null"]
+        },
+        "currency": {
+          "type": ["string", "null"]
+        },
+        "billing_period": {
+          "type": ["string", "null"]
+        },
+        "plans": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "price": {
+                "type": ["number", "null"]
+              },
+              "currency": {
+                "type": ["string", "null"]
+              },
+              "billing_period": {
+                "type": ["string", "null"]
+              },
+              "limits": {
+                "type": ["object", "null"]
+              },
+              "features": {
+                "$ref": "#/$defs/stringArray"
+              },
+              "notes": {
+                "type": ["string", "null"]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "pricing_url": {
+          "$ref": "#/$defs/uriOrNull"
+        },
         "last_checked": {
-          "type": ["string", "null"],
-          "format": "date-time"
+          "$ref": "#/$defs/dateTimeOrNull"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": ["string", "null"]
         }
       },
       "additionalProperties": true
     },
     "legal": {
       "type": "object",
+      "description": "Legal and contractual permissions must be evaluated independently. Technical accessibility does not imply permission to collect, store, process, commercially use or redistribute data.",
       "properties": {
         "terms_status": {
-          "type": "string"
+          "type": "string",
+          "enum": [
+            "reviewed",
+            "not_reviewed",
+            "not_found",
+            "unknown"
+          ]
         },
-        "storage_allowed": {
-          "type": ["boolean", "null"]
+        "access": {
+          "$ref": "#/$defs/permission"
         },
-        "redistribution_allowed": {
-          "type": ["boolean", "null"]
+        "collection": {
+          "$ref": "#/$defs/permission"
         },
-        "commercial_use_allowed": {
-          "type": ["boolean", "null"]
+        "storage": {
+          "$ref": "#/$defs/permission"
+        },
+        "processing": {
+          "$ref": "#/$defs/permission"
+        },
+        "commercial_use": {
+          "$ref": "#/$defs/permission"
+        },
+        "redistribution": {
+          "$ref": "#/$defs/permission"
+        },
+        "public_publication": {
+          "$ref": "#/$defs/permission"
+        },
+        "automated_access": {
+          "$ref": "#/$defs/permission"
+        },
+        "scraping": {
+          "$ref": "#/$defs/permission"
         },
         "license": {
           "type": ["string", "null"]
         },
+        "license_url": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "terms_url": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "privacy_policy_url": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "jurisdiction": {
+          "type": ["string", "null"]
+        },
+        "restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewed_at": {
+          "$ref": "#/$defs/dateTimeOrNull"
+        },
+        "reviewed_by": {
+          "type": ["string", "null"]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "evidence_url": {
-          "type": ["string", "null"],
-          "format": "uri"
+          "$ref": "#/$defs/uriOrNull"
         },
         "notes": {
           "type": "string"
+        },
+        "storage_allowed": {
+          "type": ["boolean", "null"],
+          "description": "Legacy compatibility field. Prefer the structured storage permission object."
+        },
+        "redistribution_allowed": {
+          "type": ["boolean", "null"],
+          "description": "Legacy compatibility field. Prefer the structured redistribution permission object."
+        },
+        "commercial_use_allowed": {
+          "type": ["boolean", "null"],
+          "description": "Legacy compatibility field. Prefer the structured commercial_use permission object."
         }
       },
       "additionalProperties": true
     },
     "status": {
       "type": "object",
-      "required": ["current"],
+      "required": [
+        "current"
+      ],
       "properties": {
         "current": {
-          "type": "string"
+          "$ref": "#/$defs/sourceStatus"
         },
         "last_verified": {
-          "type": ["string", "null"],
-          "format": "date-time"
+          "$ref": "#/$defs/dateTimeOrNull"
+        },
+        "first_verified": {
+          "$ref": "#/$defs/dateTimeOrNull"
         },
         "verification_method": {
           "type": "string"
+        },
+        "verification_methods": {
+          "$ref": "#/$defs/stringArray"
         },
         "verification_evidence": {
           "type": "array",
@@ -245,8 +892,36 @@
             "type": "string"
           }
         },
+        "evidence_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/evidenceItem"
+          }
+        },
         "failure_reason": {
           "type": ["string", "null"]
+        },
+        "failure_code": {
+          "type": ["string", "null"]
+        },
+        "tested_environment": {
+          "type": ["string", "null"]
+        },
+        "tested_region": {
+          "type": ["string", "null"]
+        },
+        "consecutive_failures": {
+          "type": ["integer", "null"],
+          "minimum": 0
+        },
+        "next_check_at": {
+          "$ref": "#/$defs/dateTimeOrNull"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "additionalProperties": true
@@ -264,10 +939,55 @@
           "minimum": 0,
           "maximum": 100
         },
+        "accuracy": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "consistency": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "availability": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
         "timestamp_quality": {
           "type": ["string", "null"]
         },
+        "timestamp_timezone": {
+          "type": ["string", "null"]
+        },
+        "missing_data_behavior": {
+          "type": ["string", "null"]
+        },
+        "duplicate_behavior": {
+          "type": ["string", "null"]
+        },
+        "revision_behavior": {
+          "type": ["string", "null"]
+        },
         "known_limitations": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "known_issues": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "last_assessed": {
+          "$ref": "#/$defs/dateTimeOrNull"
+        },
+        "assessment_method": {
+          "type": ["string", "null"]
+        },
+        "evidence": {
           "type": "array",
           "items": {
             "type": "string"
@@ -291,15 +1011,145 @@
           "details": {
             "type": "string"
           },
+          "previous_status": {
+            "$ref": "#/$defs/sourceStatus"
+          },
+          "new_status": {
+            "$ref": "#/$defs/sourceStatus"
+          },
           "evidence": {
             "type": "array",
             "items": {
               "type": "string"
             }
+          },
+          "actor": {
+            "type": ["string", "null"]
+          },
+          "run_id": {
+            "type": ["string", "null"]
           }
         },
-        "required": ["timestamp", "event"]
+        "required": [
+          "timestamp",
+          "event"
+        ],
+        "additionalProperties": true
       }
+    },
+    "collection": {
+      "type": "object",
+      "properties": {
+        "supported_modes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "historical",
+              "incremental",
+              "continuous",
+              "reconciliation",
+              "on_demand",
+              "unknown"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "recommended_mode": {
+          "type": ["string", "null"],
+          "enum": [
+            "historical",
+            "incremental",
+            "continuous",
+            "reconciliation",
+            "on_demand",
+            "unknown",
+            null
+          ]
+        },
+        "pagination": {
+          "type": ["string", "null"]
+        },
+        "maximum_range": {
+          "type": ["string", "null"]
+        },
+        "maximum_records_per_request": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "historical_download_available": {
+          "type": ["boolean", "null"]
+        },
+        "incremental_updates_available": {
+          "type": ["boolean", "null"]
+        },
+        "websocket_stream_available": {
+          "type": ["boolean", "null"]
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "technical": {
+      "type": "object",
+      "properties": {
+        "sdk_languages": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "official_sdks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "language": {
+                "type": "string"
+              },
+              "repository": {
+                "type": ["string", "null"],
+                "format": "uri"
+              },
+              "documentation": {
+                "type": ["string", "null"],
+                "format": "uri"
+              },
+              "official": {
+                "type": ["boolean", "null"]
+              },
+              "notes": {
+                "type": ["string", "null"]
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "open_source": {
+          "type": ["boolean", "null"]
+        },
+        "source_code_url": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "repository_url": {
+          "$ref": "#/$defs/uriOrNull"
+        },
+        "programming_languages": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "dependencies": {
+          "$ref": "#/$defs/stringArray"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": true
     },
     "notes": {
       "type": "array",
